@@ -5,7 +5,7 @@ Image classifier that tells you which Peruvian waste bin (NTP 900.058:2019) an i
 *Clasificador de imágenes que indica en qué tacho (NTP 900.058:2019) va un residuo. Una red EfficientNetB3 con transfer learning a 300 px reconoce 8 clases y una app en Streamlit muestra el resultado con su confianza. Se incluye también un modelo MobileNetV2 más liviano.*
 
 <!-- Add a screenshot of the deployed app here: ![app](docs/app.png) -->
-**Live app:** _add your Streamlit link here_
+**Live app:** https://tu-app.streamlit.app
 
 ---
 
