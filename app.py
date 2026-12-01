@@ -7,6 +7,7 @@ Ejecutar:  streamlit run app.py
 """
 import json
 import os
+import time
 
 import numpy as np
 import streamlit as st
@@ -186,7 +187,9 @@ with der:
         st.markdown(tachos_html(), unsafe_allow_html=True)
         st.write("Sube o captura una imagen y el tacho correcto se abre.")
     else:
+        t0 = time.perf_counter()
         probs = modelo.predict(preparar(imagen, tipo, tuple(modelo.input_shape[1:3])), verbose=0)[0]
+        ms = (time.perf_counter() - t0) * 1000
         top = int(np.argmax(probs))
         etiqueta, tacho, consejo = INFO.get(clases[top], (clases[top], "negro", ""))
         st.markdown(tachos_html(tacho), unsafe_allow_html=True)
@@ -196,6 +199,7 @@ with der:
         if probs[top] < 0.60:
             st.warning("Confianza baja: acerca el objeto, mejora la luz o prueba otra foto.")
         st.markdown(barras(clases, probs), unsafe_allow_html=True)
+        st.caption(f"Tiempo de predicción: {ms:.0f} ms")
 
 st.divider()
 st.caption(f"Modelo activo: {nombre}. Herramienta de apoyo a la decisión; puede equivocarse "
